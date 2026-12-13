@@ -28,7 +28,7 @@
 
  :tasks {:requires ([babashka.fs :as fs])
          :init (do (def lib (str "native/libslipstream."
-                                 (if (re-find #"^Mac" (System/getProperty "os.name"))
+                                 (if (re-find (re-pattern "^Mac") (System/getProperty "os.name"))
                                    "dylib"
                                    "so")))
                    ;; the Slughorn commit slipstream is developed and tested against
