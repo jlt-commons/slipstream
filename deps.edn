@@ -1,12 +1,12 @@
 {:paths ["src" "example"]
  :deps {jolt-lang/glimmer
         {:git/url "https://github.com/jolt-lang/glimmer"
-         :git/tag "v0.1.8"
-         :git/sha "7f00d14d1b3c6239638d03780006c4a76fca379f"}
+         :git/tag "v0.2.2"
+         :git/sha "3fd4035693da0547d44780f719c998671e44a7bf"}
         jolt-lang/nrepl
         {:git/url "https://github.com/jolt-lang/nrepl"
-         :git/tag "v0.4.0"
-         :git/sha "16558b920864e5302a5c1433a78f977bbb64a9d1"}}
+         :git/tag "v0.4.6"
+         :git/sha "29c92b7a30824230cb7930064a50a4fb89490db7"}}
 
  :nrepl/middleware [nrepl.middleware/default-middleware
                     cider.nrepl/cider-middleware]
