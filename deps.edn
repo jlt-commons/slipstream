@@ -1,8 +1,8 @@
 {:paths ["src" "example"]
  :deps {jolt-lang/glimmer
         {:git/url "https://github.com/jolt-lang/glimmer"
-         :git/tag "v0.2.3"
-         :git/sha "d5e1a3933a4fb2a67c9027f482132a53fda7eeed"}
+         :git/tag "v0.2.5"
+         :git/sha "ac80cf5ba3a08a6bfbe0d459a843a55ed7b2b025"}
         jolt-lang/nrepl
         {:git/url "https://github.com/jolt-lang/nrepl"
          :git/tag "v0.4.6"
