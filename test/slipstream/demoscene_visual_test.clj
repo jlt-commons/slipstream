@@ -213,6 +213,10 @@
 (defn- element-by-id [elements id]
   (some #(when (= id (:id %)) %) (concat (:shapes elements) (:texts elements))))
 
+;; the scene builds these with `(keyword "vector" (str i))`; newer jolt readers
+;; reject the `:vector/0` literal form
+(defn- vector-id [i] (keyword "vector" (str i)))
+
 (deftest constellation-has-independent-rich-shapes-and-a-change-driven-geneva-hud
   (let [{:keys [shapes texts] :as elements} (scene-elements
                                               (visuals/scene-for-state (base-state)))
@@ -309,9 +313,9 @@
     (is (= 1 (:geometry-stage first-stage)))
     (is (= 2 (:geometry-stage second-stage)))
     (let [scene-elements #(scene-elements (visuals/scene-for-state %))
-          before-path (:path (element-by-id (scene-elements before) :vector/0))
-          first-path (:path (element-by-id (scene-elements first-stage) :vector/0))
-          second-path (:path (element-by-id (scene-elements second-stage) :vector/5))]
+          before-path (:path (element-by-id (scene-elements before) (vector-id 0)))
+          first-path (:path (element-by-id (scene-elements first-stage) (vector-id 0)))
+          second-path (:path (element-by-id (scene-elements second-stage) (vector-id 5)))]
       (is (not= before-path first-path))
       (is (not= before-path second-path)))))
 
@@ -378,7 +382,7 @@
                                         id)))
                               resources-before)]
             (is (not= (frame-digest before-frame) (frame-digest after-frame)))
-            (is (= #{:vector/0 :vector/7} changed))))
+            (is (= #{(vector-id 0) (vector-id 7)} changed))))
         (finally
           (unmount! mounted))))))
 
@@ -395,7 +399,7 @@
                   [:line-to 0.0 0.6] [:close]])
           (let [after (widgets-by-id scene)]
             (doseq [[id old-resource] resources-before]
-              (if (= :vector/3 id)
+              (if (= (vector-id 3) id)
                 (is (not (identical? old-resource (:resource @(get after id)))))
                 (is (identical? old-resource (:resource @(get after id)))
                     (str "unintended resource rebuild: " id))))))
