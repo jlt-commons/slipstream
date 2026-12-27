@@ -1,4 +1,5 @@
 (ns slipstream.glfw
+  (:refer-clojure :exclude [run!])
   (:require [jolt.ffi :as ffi]
             [slipstream.core :as core]
             [slipstream.ffi :as f]))

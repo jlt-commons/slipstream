@@ -1,4 +1,5 @@
 (ns slipstream.scene
+  (:refer-clojure :exclude [descendants compile])
   (:require [slipstream.core :as core]))
 
 (defn- fail [scene-path node message & [data]]
