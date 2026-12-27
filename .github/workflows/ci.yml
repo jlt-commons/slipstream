@@ -1,9 +1,17 @@
-name: CI
+name: ci
 
 on:
   push:
   pull_request:
   workflow_dispatch:
+    inputs:
+      jolt-version:
+        description: "jolt version to install (blank = v0.8.37; 'nightly' for main)"
+        required: false
+        default: ""
+
+env:
+  JOLT_VERSION: ${{ inputs.jolt-version || 'v0.8.37' }}
 
 permissions:
   contents: read
@@ -28,20 +36,22 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
             ca-certificates clang cmake curl fonts-dejavu-core git \
-            libfreetype6-dev libgl1-mesa-dri libglu1-mesa-dev libssl-dev \
-            libwayland-bin libwayland-dev libxkbcommon-dev nlohmann-json3-dev \
-            pkg-config wayland-protocols xorg-dev xvfb
+            libfreetype6-dev libgl1-mesa-dri libglu1-mesa-dev liblz4-1 \
+            libssl-dev libtinfo6 libwayland-bin libwayland-dev \
+            libxkbcommon-dev nlohmann-json3-dev pkg-config wayland-protocols \
+            xorg-dev xvfb zlib1g
 
-      - name: Install Jolt v0.8.23 and verify its checksum
+      - name: Install Jolt
         run: |
-          mkdir -p /tmp/jolt
-          base="https://github.com/jolt-lang/jolt/releases/download/v0.8.23/jolt-v0.8.23-x86_64-linux.tar.gz"
-          curl -fsSL "$base" -o /tmp/jolt/jolt-v0.8.23-x86_64-linux.tar.gz
-          curl -fsSL "$base.sha256" -o /tmp/jolt/jolt.tar.gz.sha256
-          (cd /tmp/jolt && sha256sum -c jolt.tar.gz.sha256)
-          tar -xzf /tmp/jolt/jolt-v0.8.23-x86_64-linux.tar.gz -C /tmp/jolt
-          sudo install -m 0755 /tmp/jolt/jolt-v0.8.23-x86_64-linux/jolt /usr/local/bin/jolt
-          jolt --version
+          set -euo pipefail
+          : "${JOLT_VERSION:?empty; the workflow-level pin did not resolve}"
+          curl --fail --retry 5 --retry-delay 5 --retry-all-errors -sL \
+            https://raw.githubusercontent.com/jolt-lang/jolt/main/install \
+            | bash -s -- --version "$JOLT_VERSION"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - name: Version
+        run: jolt --version
 
       - name: Clone pinned Slughorn and submodules
         run: |
