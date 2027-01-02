@@ -5,8 +5,8 @@
          :git/sha "ac80cf5ba3a08a6bfbe0d459a843a55ed7b2b025"}
         jolt-lang/nrepl
         {:git/url "https://github.com/jolt-lang/nrepl"
-         :git/tag "v0.4.6"
-         :git/sha "29c92b7a30824230cb7930064a50a4fb89490db7"}}
+         :git/tag "v0.4.7"
+         :git/sha "7679f1e24151499254590a45ea2f8fa4ac5b34fe"}}
 
  :nrepl/middleware [nrepl.middleware/default-middleware
                     cider.nrepl/cider-middleware]
